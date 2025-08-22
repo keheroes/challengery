@@ -1,0 +1,71 @@
+# -------------------------
+# IntelliJ IDEA
+# -------------------------
+
+/.idea/*
+!.idea/runConfigurations/
+!.idea/codeStyles/
+!.idea/inspectionProfiles/
+!.idea/modules.xml
+!.idea/misc.xml
+
+# Ignore osobní/workspace soubory
+/.idea/workspace.xml
+/.idea/tasks.xml
+/.idea/dictionaries/
+
+# -------------------------
+# Backend (Java / Gradle / Spring Boot / Microservices)
+# -------------------------
+
+# Ignoruj build output a jar soubory pro všechny microservices
+/backend/**/build/
+/backend/**/out/
+/backend/**/*.jar
+/backend/**/.gradle/
+
+# IntelliJ soubory
+/backend/**/.idea/
+/backend/**/*.iml
+
+# Logy
+/backend/**/logs/
+*.log
+
+# OS soubory
+.DS_Store
+Thumbs.db
+
+# -------------------------
+# Frontend (React / Node / pnpm workspaces)
+# -------------------------
+
+# Node modules a build výstupy pro všechny frontend aplikace
+/frontend/**/node_modules/
+/frontend/**/dist/
+/frontend/**/build/
+/frontend/**/package-lock.json
+/frontend/**/yarn.lock
+/frontend/**/pnpm-lock.yaml
+
+# Env soubory
+/frontend/**/.env
+/frontend/**/.env.local
+/frontend/**/.env.development.local
+/frontend/**/.env.test.local
+/frontend/**/.env.production.local
+
+# IDE soubory
+/frontend/**/.idea/
+/frontend/**/*.iml
+
+# Logy
+/frontend/**/npm-debug.log*
+/frontend/**/yarn-debug.log*
+/frontend/**/yarn-error.log*
+
+# -------------------------
+# Root level pnpm / monorepo
+# -------------------------
+/node_modules/
+.pnpm-store/
