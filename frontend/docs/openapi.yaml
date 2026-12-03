@@ -1,0 +1,119 @@
+openapi: 3.0.3
+info:
+  title: Family Challenges API
+  version: 0.2.0
+paths:
+  /data/challenges.json:
+    get:
+      summary: Family challenges
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: "#/components/schemas/ChallengeSummary" } }
+  /data/challenges/{id}.json:
+    get:
+      summary: Family challenge detail
+      parameters: [ { $ref: "#/components/parameters/Id" } ]
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/ChallengeDetail" }
+  /data/adult/challenges.json:
+    get:
+      summary: Adult (18+) challenges, kept separate from family ones
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: "#/components/schemas/ChallengeSummary" } }
+  /data/adult/challenges/{id}.json:
+    get:
+      summary: Adult challenge detail
+      parameters: [ { $ref: "#/components/parameters/Id" } ]
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/ChallengeDetail" }
+  /progress:
+    get:
+      summary: Progress of all started challenges (phase 1 - localStorage)
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: "#/components/schemas/ChallengeProgress" } }
+  /progress/{challengeId}:
+    put:
+      summary: Creates or replaces progress of one challenge
+      parameters:
+        - { name: challengeId, in: path, required: true, schema: { type: string, minLength: 1 } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/ChallengeProgress" }
+      responses:
+        "204": { description: Saved }
+    delete:
+      summary: Removes progress of one challenge (ends the challenge)
+      parameters:
+        - { name: challengeId, in: path, required: true, schema: { type: string, minLength: 1 } }
+      responses:
+        "204": { description: Deleted }
+components:
+  parameters:
+    Id:
+      name: id
+      in: path
+      required: true
+      schema: { type: string, minLength: 1 }
+  schemas:
+    ChallengeAudience:
+      type: string
+      enum: [family, adult]
+    ChallengeFrequency:
+      type: string
+      enum: [instant, daily, weekly]
+      description: Recommended pace only (instant = anytime, daily, weekly). Never blocks the user.
+    ChallengeSummary:
+      type: object
+      required: [id, title, description, audience, frequency, stepsCount]
+      properties:
+        id: { type: string, minLength: 1 }
+        title: { type: string, minLength: 1 }
+        description: { type: string, minLength: 1 }
+        audience: { $ref: "#/components/schemas/ChallengeAudience" }
+        frequency: { $ref: "#/components/schemas/ChallengeFrequency" }
+        stepsCount: { type: integer, minimum: 1 }
+    ChallengeDetail:
+      allOf:
+        - $ref: "#/components/schemas/ChallengeSummary"
+        - type: object
+          required: [steps]
+          properties:
+            steps: { type: array, minItems: 1, items: { $ref: "#/components/schemas/ChallengeStep" } }
+    ChallengeStep:
+      type: object
+      required: [paragraphs]
+      properties:
+        title: { type: string, minLength: 1 }
+        paragraphs: { type: array, minItems: 1, items: { type: string, minLength: 1 } }
+        items:
+          type: array
+          description: Optional bullet list rendered below the paragraphs
+          items: { type: string, minLength: 1 }
+    ChallengeProgress:
+      type: object
+      required: [challengeId, completedSteps, lastCompletedAt]
+      properties:
+        challengeId: { type: string, minLength: 1 }
+        completedSteps: { type: integer, minimum: 0 }
+        lastCompletedAt: { type: string, format: date-time, nullable: true }
