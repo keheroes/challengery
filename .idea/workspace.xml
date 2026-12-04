@@ -5,7 +5,11 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="acac1e70-0367-4832-847f-ff30b429801c" name="Changes" comment="feat: initial github deploy action">
-      <change beforePath="$PROJECT_DIR$/.github/workflows/deploy.yml" beforeDir="false" afterPath="$PROJECT_DIR$/.github/workflows/deploy.yml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/public/data/adult/challenges.json" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/public/data/adult/challenges.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/public/data/adult/challenges/adult-1.json" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/public/data/adult/challenges/adult-1.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/public/data/adult/challenges/adult-2.json" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/public/data/adult/challenges/adult-2.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/public/data/adult/challenges/adult-3.json" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/public/data/adult/challenges/adult-3.json" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -117,7 +121,23 @@
       <option name="project" value="LOCAL" />
       <updated>1796374683536</updated>
     </task>
-    <option name="localTasksCounter" value="6" />
+    <task id="LOCAL-00006" summary="feat: initial github deploy action">
+      <option name="closed" value="true" />
+      <created>1796375033171</created>
+      <option name="number" value="00006" />
+      <option name="presentableId" value="LOCAL-00006" />
+      <option name="project" value="LOCAL" />
+      <updated>1796375033171</updated>
+    </task>
+    <task id="LOCAL-00007" summary="feat: initial github deploy action">
+      <option name="closed" value="true" />
+      <created>1796375385487</created>
+      <option name="number" value="00007" />
+      <option name="presentableId" value="LOCAL-00007" />
+      <option name="project" value="LOCAL" />
+      <updated>1796375385487</updated>
+    </task>
+    <option name="localTasksCounter" value="8" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
